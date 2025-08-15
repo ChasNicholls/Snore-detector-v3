@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snore Alarm (Web)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    body { font-family: -apple-system, system-ui, Arial, sans-serif; margin: 0; background: #0b1020; color: #fff; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px; padding: 16px 16px 12px; margin: 16px 0; backdrop-filter: blur(6px); }
+    label { display: block; margin: 8px 0 4px; font-weight: 600; }
+    input[type=range] { width: 100%; }
+    button { -webkit-appearance: none; appearance: none; border: 0; padding: 12px 16px; border-radius: 10px;
+             background: #4a7cff; color: white; font-weight: 700; }
+    button.secondary { background: #2a2f45; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .kv { display: flex; justify-content: space-between; margin: 4px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .meter { height: 10px; background: rgba(255,255,255,0.12); border-radius: 8px; overflow: hidden; }
+    .bar { height: 100%; width: 0%; background: #4a7cff; transition: width .1s linear; }
+    .hint { color: #c9d1ff; font-size: 13px; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Snore Alarm (Web)</h1>
+    <p class="hint">Works while the screen stays ON (iOS suspends audio processing when locked). Add to Home Screen, set Auto-Lock to Never or use Guided Access overnight.</p>
+
+    <div class="card">
+      <div class="row">
+        <button id="start">Start Monitoring</button>
+        <button id="stop" class="secondary">Stop</button>
+        <button id="test">Test Alarm</button>
+      </div>
+      <label>Sensitivity <span id="sensV">0.6</span></label>
+      <input type="range" id="sens" min="0.2" max="1.2" step="0.05" value="0.6">
+      <label>Hold Time (seconds) <span id="holdV">6</span></label>
+      <input type="range" id="hold" min="3" max="15" step="0.5" value="6">
+    </div>
+
+    <div class="card">
+      <div class="kv"><span>Live Score</span><span id="score">0.00</span></div>
+      <div class="meter"><div class="bar" id="bar"></div></div>
+      <div class="kv"><span>RMS (dBFS)</span><span id="db">-120.0</span></div>
+      <div class="kv"><span>Status</span><span id="status">Idle</span></div>
+    </div>
+  </div>
+
+  <audio id="alarm" src="alarm.mp3" preload="auto" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
